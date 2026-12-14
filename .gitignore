@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+node_modules/
+.venv/
+demo-output/
+work/
+private/
+*.tmp
+sources.json
+review-template.json
+blind.json
+qa/

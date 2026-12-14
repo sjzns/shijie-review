@@ -1,0 +1,4 @@
+interface:
+  display_name: "拾阶复习网页生成器"
+  short_description: "用本学期教材、教师资料和历年试题，生成有出处、可离线刷题的复习网页"
+  default_prompt: "请使用 $shijie-review，根据我上传的教材、教师复习资料和往年试题，生成可离线使用的复习网页，列出尚待核实的内容。"

@@ -1,0 +1,57 @@
+{
+  "stack": {
+    "fingerprint": "33ee52bf62ed427f05fcd2d265b90e29d03ae0d6c65f7221423cae86ab6aa0c4",
+    "decision": "pass",
+    "basis": "对照读本第 1 段。插入删除限定在栈顶，后放的盘子先取走。"
+  },
+  "pop": {
+    "fingerprint": "543b744a14d0e129d55aecda4617f0920a7030f9fd8dcbd80ef995afbd1efcf3",
+    "decision": "pass",
+    "basis": "将序列记为底 [2,4,7] 顶。顶端元素为 7，与样题解答首个弹出值一致。",
+    "result": "7"
+  },
+  "why": {
+    "fingerprint": "b2dc4cb8a3b466ad6c54dd98949152d55ef79ed9b520dd50ba4376ae980c25ef",
+    "decision": "pass",
+    "basis": "逐步模拟独立题面，入栈后 [2,4,7]，删去末项两次得到 [2,4] 和 [2]。对照教材第 1 段及样题第 1 段一致。",
+    "result": "弹出 7，再弹出 4，栈底剩 2。"
+  },
+  "queue": {
+    "fingerprint": "64a8758753de98dc6efccd91098228566cc3ac8e35a9e365c2bfa11b1671ec11",
+    "decision": "pass",
+    "basis": "对照读本第 2 段。入队在尾，取出在首，甲较早，故先离队。"
+  },
+  "choose": {
+    "fingerprint": "eb5a49f47c779396473c595fd112de4a5625f5fc652104b57b55262fe8158fbc",
+    "decision": "pass",
+    "basis": "独立排队，队首甲、队尾乙。其余两项方向相反，排除。",
+    "result": [
+      "乙位于队尾",
+      "甲先出队"
+    ]
+  },
+  "number": {
+    "fingerprint": "60829021f0e39afc880c4b66723fabbc8b44a4c1c28c4a559f9886cff9679692",
+    "decision": "pass",
+    "basis": "按样题册第 2 段逐次计数，四个状态是 0、1、2、1。",
+    "visual": "已查看折线图。横轴为 0 到 3 次操作，纵轴从 0 到 2，各点与状态逐一相符。"
+  },
+  "size": {
+    "fingerprint": "e6217c9f02b55c13f17763b34facc672b9a32e7554b41cf8eb6e00277c3baa30",
+    "decision": "pass",
+    "basis": "初始空，两个元素进去取出一个，剩乙一个，和解答第 2 段一致。",
+    "result": "1"
+  },
+  "steps": {
+    "fingerprint": "16bcf6f3ba1b3a18f9935105f4c99c5806015f9558524f03f9e8a2833e5b6bbe",
+    "decision": "pass",
+    "basis": "核对教师提纲第 2 段，实心、同底面、左低右高、贯通和尺寸均吻合。",
+    "visual": "已查看第一角投影。主俯共享 64 和 38 分界，左视高 36 对齐主视，俯左共深 32，低台面高 14。"
+  },
+  "height": {
+    "fingerprint": "e97dd57966b0c3c1e05f3e061d791edbcdc166a8638f6563783889f4c8db7ccb",
+    "decision": "pass",
+    "basis": "按同底面定义，反算 14 加 22 得 36，长度量纲为毫米，与答案第 3 段吻合。",
+    "result": "22"
+  }
+}
