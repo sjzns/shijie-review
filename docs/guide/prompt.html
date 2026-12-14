@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>写一段复习指令 · 拾阶复习</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#113e36;--muted:#476a60;--pine:#0b6553;--rule:#dbe6de;--chalk:#f6f8f3}
+body{margin:0;background:var(--chalk);color:var(--ink);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(945px,92%);margin:clamp(18px,5vh,66px) auto}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header strong{font-size:20px;letter-spacing:.04em;display:flex;align-items:center;gap:12px}
+a{color:var(--pine);text-underline-offset:4px}
+h1{font-size:clamp(25px,4vw,36px);margin:27px 0 5px;letter-spacing:-.025em;line-height:1.3}
+p{margin:0;color:var(--muted)}
+#panels{margin:23px 0 18px;background:white;border-radius:22px;border:1px solid var(--rule);display:grid;grid-template-columns:44% 56%;box-shadow:0 10px 32px #133a2b08;overflow:hidden}
+section{min-width:0;padding:clamp(16px,3vw,28px)}
+section+section{border-left:1px solid var(--rule);background:#fbfdf9}
+h2,legend,label[for]{display:block;font-size:16px;font-weight:700;margin:0;padding:0}
+label[for]{margin-top:21px}
+fieldset{margin:0;border:none;padding:0;min-width:0}
+.options{display:flex;border-radius:12px;background:#eef3ef;padding:4px;gap:5px;margin-top:9px}
+.options label{flex:1;cursor:pointer;position:relative}
+.options input{position:absolute;opacity:0}
+.options span{display:block;line-height:1.3;padding:12px 3px;text-align:center;border-radius:9px;font-size:15px;font-weight:600;color:var(--muted)}
+.options input:checked+span,button{background:var(--pine);color:white}
+.options input:focus-visible+span,:focus-visible{outline:3px solid #dd971a;outline-offset:2px}
+input[type=text],textarea,button{font:inherit}
+input[type=text],textarea{width:100%;border-radius:10px;border:1px solid #bdcec6;background:#fff;color:#173e34;padding:10px 12px}
+input[type=text]{margin-top:8px}
+input::placeholder{color:#60766e}
+button{font-weight:700;border:none;border-radius:11px;padding:10px 18px;cursor:pointer}
+button:hover{background:#084b40}
+#example{background:none;color:var(--pine);padding:9px 0;text-decoration:underline;text-underline-offset:4px;font-size:15px}
+textarea{display:block;margin-top:12px;resize:vertical;height:238px;line-height:1.75;background:white}
+#feedback{font-size:14px;margin-top:10px}
+aside{font-size:15px;color:var(--muted)}
+@media(max-width:740px){#panels{grid-template-columns:1fr}section+section{border-left:0;border-top:1px solid var(--rule)}.row{gap:7px}textarea{height:292px}button{padding:10px 13px}}
+</style>
+</head>
+<body>
+<main>
+<header><strong><svg xmlns="http://www.w3.org/2000/svg" width="37" height="37" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="12" fill="#106656"/>
+          <path d="M6 15.5Q12 16 19 21V33Q12 28 6 27Z" fill="#a4e3c3"/>
+          <path d="M21 21Q27 16 34 15.5V27Q27 28 21 33Z" fill="#fffdf3"/>
+          <path d="M10 14 17 7l4.5 5 3-3 5 5c-4 .9-6.1 2.3-9.5 4.7C17 16.7 13.6 15 10 14Z" fill="#ffda70"/>
+        </svg>拾阶复习</strong><a href="https://github.com/sjzns/shijie-review#readme">返回图文教程</a></header>
+<h1>写一段发给 AI 的复习指令</h1>
+<p>选好资料的交付方式，填课程和范围。复制后，回到放有资料的 AI 对话里发送。</p>
+<div id="panels">
+<section>
+<fieldset><legend>怎样把资料交给 AI？</legend>
+<div class="options">
+<label><input name="mode" type="radio" value="zip" checked><span>上传附件</span></label>
+<label><input name="mode" type="radio" value="local"><span>本地文件夹</span></label>
+</div></fieldset>
+<label for="course">课程名称</label>
+<input type="text" id="course" placeholder="例如，数据结构" maxlength="100" autocomplete="off">
+<label for="range">复习范围</label>
+<input type="text" id="range" placeholder="例如，栈和普通队列" maxlength="300" autocomplete="off">
+<button id="example" type="button">填入练手资料的课程和范围</button>
+</section>
+<section>
+<div class="row"><h2>要发送的指令</h2><button type="button" id="copy">复制指令</button></div>
+<textarea id="text" readonly aria-label="要发送的复习指令"></textarea>
+<p id="feedback" role="status" aria-live="polite"></p>
+</section>
+</div>
+<aside>本页只在浏览器内拼好文字，不接收文件，也不会调用 AI。教材和试卷请交给有权处理这些资料的助手。</aside>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const input=$('course'),scope=$('range'),message=$('text'),statusLine=$('feedback')
+function compose(){
+  const local=document.querySelector('input[name=mode]:checked').value==='local'
+  const source=local?'请打开我指定的 shijie-review 文件夹，先读 SKILL.md，再读取我指定的课程资料目录。':'请解压我上传的 shijie-review.zip，先读里面的 SKILL.md，再读取其余课程附件。'
+  const title=input.value.trim()?'《'+input.value.trim()+'》':'资料对应课程的'
+  const range=scope.value.trim()?'本次只复习'+scope.value.trim():'范围以本学期老师的最新提纲为准'
+  message.value=source+'\n请按技能制作'+title+'离线复习网页。'+range+'。\n只用我提供的课程材料，先列出读到的文件和范围。逐题独立复答，核对解析和出处。图形要核实原图与尺寸，资料不足或答案冲突的题写入待核清单。\n请实际运行脚本，检查电脑和手机上的答题、错题重做与图形显示。交付能打开的 index.html 和私有报告 report.md，说明未能完成的检查。若无法读取资料或运行脚本，请告诉我原因。'
+  message.scrollTop=0
+  statusLine.textContent=local?'让助手能访问技能目录和资料目录，另选一个空目录保存成果。':'发送前，确认对话里已有技能 ZIP 和课程资料。'
+}
+document.querySelectorAll('input').forEach(el=>el.addEventListener('input',compose))
+$('example').addEventListener('click',()=>{input.value='数据结构';scope.value='栈和普通队列';compose()})
+$('copy').addEventListener('click',async()=>{
+  try{
+    await navigator.clipboard.writeText(message.value)
+    statusLine.textContent='已复制。回到 AI 对话，粘贴后发送。'
+  }catch{
+    message.focus();message.select();message.setSelectionRange(0,message.value.length)
+    statusLine.textContent='指令已选中。请按 Ctrl+C、⌘C 或长按选择“复制”。'
+  }
+})
+compose()
+</script>
+</body>
+</html>
